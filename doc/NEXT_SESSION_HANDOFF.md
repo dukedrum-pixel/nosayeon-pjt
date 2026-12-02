@@ -120,3 +120,9 @@ Edge v5는 worker_unavailable 결과를 일반 restore_failed와 구분해 반�
 관리자는 조회 전용으로 신청·대기열·상세·오류·진단·메일·저장소가 연결돼 있다. 직접 재생성/메일/큐 수정/접수 제어 버튼은 아직 제공하지 않는다. 148개 통과, 같은 Worker와 실제 Edge 데이터로 Chromium 데스크톱/390px·조회 실패 처리를 확인했다. 플랫폼 실제 로그인 흐름은 테스트하지 않았으며 native 도구로 owner-private·배포 성공을 확인했다.
 
 새 작업자는 시작 단계와 안전한 오류 코드를 기록하고 가능한 경우 song_worker_events에 보관한다. DB 연결 자체가 끊긴 경우 로컬 로그가 필요하다. scripts/diagnose-request-worker.mjs는 주소/환경 값 노출 없이 기존/현재 프록시 차이를 확인한다. 운영 조치 때 활성 작업을 먼저 확인하고 실패/불명 건의 자동 새 생성·재발송을 금지한다.
+
+## 최신 상태 확인 — 2026-12-02
+
+사용자가 현재 동작 여부를 확인해 달라고 요청했다. Supabase ACTIVE_HEALTHY/DB 응답 정상, worker heartbeat는 11/23 이후 멈췄고 컨테이너는 gmail_auth/mail_auth_failed로 시작 실패를 반복했다. 진단 명령에서 proxyEndpointChanged=true, 현재 호스트 Gmail 인증은 성공했다. 신규/복구 활성·대기 건이 없는 것을 확인하고 기존 승인된 복구 범위에서 컨테이너를 현재 설정으로 재생성했다.
+
+복구 후 proxyEndpointChanged=false, running/restarts=0, 실제 Edge에 연결한 신청 상태 API 200/enabled=true/workerReady=true와 관리자 데이터 조회 200을 확인했다. DB heartbeat도 12/02 갱신됐다. 음악 생성·실제 메일·원본 복구·고객 다운로드 소비는 테스트하지 않았다. 확인 결과는 상태/API 조회 기준이고 전체 생성/발송의 실동작 검증으로 주장하지 않는다. 소스/SQL/Site 배포는 변경하지 않았다. 독립 상시 호스팅은 여전히 TODO다.
